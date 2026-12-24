@@ -89,19 +89,14 @@ fn get_target_args(target: BuildTarget) -> anyhow::Result<Vec<String>> {
                 Ok(x) => Ok(PathBuf::from(x)),
                 Err(_) => Err(BuildError::WasiSdkNotFound),
             }?;
-            println!(
-                "-DCMAKE_TOOLCHAIN_FILE={}",
-                wasi_sdk_path
-                    .join("share/cmake/wasi-sdk-pthread.cmake")
-                    .to_string_lossy()
-            );
             Ok(vec![
                 format!(
                     "-DCMAKE_TOOLCHAIN_FILE={}",
                     wasi_sdk_path
-                        .join("share/cmake/wasi-sdk-pthread.cmake")
+                        .join("share/cmake/wasi-sdk-p1.cmake")
                         .to_string_lossy()
                 ),
+                format!("-DWASI_SDK_TARGETS=\"wasm32-wasip1-threads\"",),
                 format!(
                     "-DCMAKE_SYSROOT={}",
                     wasi_sdk_path.join("share/wasi-sysroot").to_string_lossy()

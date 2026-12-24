@@ -4,5 +4,6 @@
     "andes_tiles.h": "c",
     "cstdint": "cpp",
     "andes_events.h": "c"
-  }
+  },
+  "cmake.sourceDirectory": "/mnt/BigTheCat/progaming_/micro-related/andes-sdk/examples/blank_project"
 }
